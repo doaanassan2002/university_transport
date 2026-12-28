@@ -19,7 +19,8 @@ return new class extends Migration
             $table->date('trip_date');
             $table->foreignId('stop_id')->constrained()->restrictOnDelete();
             $table->foreignId('time_slot_id')->constrained()->restrictOnDelete();  // الوقت يلي اختاره الطالب
-             $table->foreignId('trip_id')->constrained()->nullOnDelete();
+            //  $table->foreignId('trip_id')->constrained()->nullOnDelete();
+            $table->foreignId('trip_id')->nullable()->constrained()->nullOnDelete();   // صح
             $table->string('status', 10)->default('pending');  // pending | confirmed | completed | cancelled | rejected
             $table->timestamp('cancelled_at')->nullable();
             $table->timestamps();

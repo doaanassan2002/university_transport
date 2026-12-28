@@ -5,6 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\StopController;
 use App\Http\Controllers\SupervisorStopController;
 use App\Http\Controllers\TimeSlotController;
+use App\Http\Controllers\TripRequestController;
 
 Route::prefix('v1')->group(function () {
 
@@ -24,8 +25,13 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
     Route::post('auth/logout', [AuthController::class, 'logout']);
     Route::middleware('role:student')->prefix('student')->group(function () {
+
     Route::get('stops', [StopController::class, 'index']);//عرض المواقع 
-    Route::get('time-slots', [TimeSlotController::class, 'active']);//عرض الاوقات المتاحة    
+    Route::get('time-slots', [TimeSlotController::class, 'active']);//عرض الاوقات المتاحة  
+    
+            // ميزة 3: طلب رحلة (ذهاب أو عودة)
+            Route::post('trip-requests', [TripRequestController::class, 'store'])
+                ->middleware('throttle:20,1');  
     });
 
     Route::middleware('role:supervisor')->prefix('supervisor')->group(function () {
